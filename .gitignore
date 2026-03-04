@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual env
+.venv/
+
+# OS
+.DS_Store
+
+# Artifacts
+artifacts/*.index
+artifacts/*.json
+artifacts/*.db
+
+# API keys
+.env

@@ -1,0 +1,13 @@
+pdf2image
+pytesseract
+pillow
+opencv-python
+PyPDF2
+pdfplumber
+sentence-transformers
+faiss-cpu
+numpy
+pandas
+google-genai
+fastapi
+uvicorn
