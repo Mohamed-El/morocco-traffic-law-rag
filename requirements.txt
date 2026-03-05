@@ -11,3 +11,6 @@ pandas
 google-genai
 fastapi
 uvicorn
+streamlit
+requests
+pydantic

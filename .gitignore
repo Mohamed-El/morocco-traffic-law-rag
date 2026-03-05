@@ -1,19 +1,21 @@
-# Python
+# python
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 
-# Virtual env
+# virtual environment
 .venv/
 
-# OS
-.DS_Store
-
-# Artifacts
-artifacts/*.index
-artifacts/*.json
-artifacts/*.db
-
-# API keys
+# environment variables
 .env
+
+# artifacts (generated data)
+artifacts/
+*.index
+*.db
+*_meta.json
+
+# OS / editor
+.DS_Store
+.vscode/

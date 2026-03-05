@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - DB_PATH=artifacts/traffic_law.db
+      - INDEX_PATH=artifacts/law.index
+      - META_PATH=artifacts/law_meta.json
+      - EMBED_MODEL=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+      - GEMINI_MODEL=models/gemini-2.5-flash
+      - TOPK_VEC=5
+      - TOPK_KW=5
+    volumes:
+      - ./artifacts:/app/artifacts
+
+  ui:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ui
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://api:8000
+    depends_on:
+      - api
