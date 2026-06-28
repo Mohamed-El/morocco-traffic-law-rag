@@ -1,4 +1,15 @@
-Morocco Traffic Law RAG
+---
+title: Morocco Traffic Law RAG
+emoji: 🇲🇦
+colorFrom: red
+colorTo: yellow
+sdk: streamlit
+sdk_version: 1.55.0
+app_file: src/app.py
+pinned: false
+---
+
+# Morocco Traffic Law RAG
 
 This project implements a Retrieval-Augmented Generation (RAG) system for the Moroccan traffic law.
 

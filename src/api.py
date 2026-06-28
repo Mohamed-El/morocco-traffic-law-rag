@@ -3,6 +3,23 @@ import json
 import sqlite3
 from typing import List, Optional, Dict, Any, Tuple
 
+# Load .env file manually if it exists to avoid dependency on python-dotenv
+if os.path.exists(".env"):
+    with open(".env", "r") as f:
+        for line in f:
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                key, val = line.split("=", 1)
+                key = key.strip()
+                val = val.strip()
+                if (val.startswith('"') and val.endswith('"')) or (val.startswith("'") and val.endswith("'")):
+                    val = val[1:-1]
+                elif val.startswith('p"') and val.endswith('"'):
+                    val = val[2:-1]
+                elif val.startswith("p'") and val.endswith("'"):
+                    val = val[2:-1]
+                os.environ[key] = val
+
 import numpy as np
 import faiss
 from fastapi import FastAPI, HTTPException
@@ -225,6 +242,12 @@ def ask(req: AskRequest):
         return AskResponse(question=q, answer="لا أعلم من النص المقدم.", citations=[])
 
     prompt = make_prompt(q, contexts)
-    answer = call_gemini(prompt)
+    try:
+        answer = call_gemini(prompt)
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Gemini API error: {str(e)}. Please check if your GEMINI_API_KEY in .env is valid."
+        )
 
     return AskResponse(question=q, answer=answer, citations=citations)
